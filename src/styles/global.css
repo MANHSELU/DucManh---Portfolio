@@ -5,8 +5,15 @@
 html,
 body,
 #root {
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+}
+html { scroll-padding-top: var(--header); }
+html:has(dialog[open], [data-scene], [data-menu-open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
 
 body {
@@ -25,17 +32,18 @@ a {
 }
 
 button {
+  cursor: pointer;
   font: inherit;
   color: inherit;
 }
 
 ::selection {
-  background: var(--teal);
-  color: var(--bg);
+  background: var(--ink);
+  color: white;
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -50,3 +58,14 @@ button {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
+
+.chapter {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 clamp(11px, 1vw, 16px)/1.4 var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.chapter span { width: clamp(24px,4vw,70px); height: 2px; background: currentColor; }

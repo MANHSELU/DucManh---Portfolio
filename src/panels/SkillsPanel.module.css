@@ -5,7 +5,7 @@
 }
 
 .group {
-  --skill-accent: #2fd8c8;
+  --skill-accent: #dfad85;
   border: 1px solid color-mix(in srgb, var(--skill-accent) 42%, transparent);
   padding: 18px;
   background: color-mix(in srgb, var(--skill-accent) 7%, var(--card-2));
@@ -16,15 +16,15 @@
 }
 
 .group:nth-child(2) {
-  --skill-accent: #a78bfa;
+  --skill-accent: #c6b4a7;
 }
 
 .group:nth-child(3) {
-  --skill-accent: #f5b942;
+  --skill-accent: #ddbf89;
 }
 
 .group:nth-child(4) {
-  --skill-accent: #f28a68;
+  --skill-accent: #d89878;
 }
 
 .group h3 {

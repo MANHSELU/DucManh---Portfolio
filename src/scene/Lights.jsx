@@ -7,7 +7,7 @@ export default function Lights() {
       <directionalLight
         position={[6, 10, 6]}
         intensity={2.4}
-        color="#e6fffb"
+        color="#ffffff"
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-8}

@@ -1,6 +1,10 @@
 # Portfolio · Phan Đức Mạnh
 
-Portfolio cá nhân dạng 3D: một hệ hành tinh có thể xoay và bấm vào. Ngôi sao ở giữa là phần giới thiệu bản thân, mỗi hành tinh xung quanh mở ra một phần nội dung. Trang có hai ngôn ngữ, tiếng Việt và tiếng Anh.
+Ảnh chân dung cố định ở đầu trang dùng tệp `public/photos/portrait-main.png`. Vầng sáng và các quỹ đạo chuyển động theo con trỏ. Khi cuộn xuống, chân dung tách lớp và chuyển sang phần giới thiệu. Tiếp đó là hai dự án eTask và AGM cùng năm bước làm việc. Cuộn ngược để xem lại hoặc chọn trực tiếp bằng các nút trong từng mục.
+
+Trang dùng thanh cuộn của trình duyệt. Với màn hình thấp hoặc khi bật tùy chọn giảm chuyển động, các mục hiển thị liên tiếp ở dạng tĩnh. Các bản phim cũ nằm trong `design/film-archive/` và không đi vào bản dựng website.
+
+Trang hỗ trợ tiếng Việt và tiếng Anh. Người xem cuộn đến từng mục, mở dự án để xem thư viện ảnh, hoặc chọn **Khám phá 3D** trong phần giới thiệu để vào hệ hành tinh.
 
 ## Giới thiệu
 
@@ -15,7 +19,7 @@ Lập trình viên đến từ Việt Nam, thích phân tích nhu cầu nghiệp
 
 ## Portfolio có gì
 
-Trang gồm 5 phần, mỗi phần là một hành tinh:
+Năm mục trên trang cũng tương ứng với năm hành tinh trong chế độ 3D.
 
 | Phần | Nội dung |
 | --- | --- |
@@ -100,7 +104,7 @@ Vị trí ảnh so với model nằm trong `REFERENCE` ở `scripts/paint-charac
 npm run bake:human
 ```
 
-Ảnh dự án: lưu vào `public/projects/` và điền vào trường `image` trong `src/data/projects.js`, ví dụ `image: "/projects/etask.png"`.
+Ảnh dự án nằm trong `public/projects/`. Điền các đường dẫn vào mảng `images` trong `src/data/projects.js`. Các ảnh cá nhân nằm trong `public/photos/`.
 
 ## Đưa lên GitHub rồi Vercel
 

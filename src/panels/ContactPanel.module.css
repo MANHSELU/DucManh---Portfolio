@@ -75,9 +75,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: rgba(47, 216, 200, 0.1);
-  border: 1px solid rgba(47, 216, 200, 0.48);
-  color: #a9fff5;
+  background: rgba(229, 161, 108, 0.1);
+  border: 1px solid rgba(229, 161, 108, 0.48);
+  color: #f7d8b7;
   font-family: var(--f-mono);
   font-size: var(--t-xs);
   font-weight: 600;
@@ -91,7 +91,7 @@
 
 .socials a:hover {
   border-color: var(--teal);
-  background: rgba(47, 216, 200, 0.2);
+  background: rgba(229, 161, 108, 0.2);
   color: #ffffff;
   transform: translateY(-2px);
 }
@@ -99,7 +99,7 @@
 .scene {
   position: relative;
   min-height: 340px;
-  background: radial-gradient(60% 70% at 50% 60%, rgba(47, 216, 200, 0.12), transparent 70%);
+  background: radial-gradient(60% 70% at 50% 60%, rgba(229, 161, 108, 0.12), transparent 70%);
 }
 
 .scene canvas {
@@ -114,7 +114,7 @@
   padding: 8px 12px;
   border-radius: 12px 12px 12px 2px;
   background: var(--card-2);
-  border: 1px solid rgba(47, 216, 200, 0.45);
+  border: 1px solid rgba(229, 161, 108, 0.45);
   z-index: 2;
 }
 

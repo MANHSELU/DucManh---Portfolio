@@ -2,6 +2,10 @@ export const projects = [
   {
     id: "etask",
     name: "eTask",
+    headline: {
+      vi: "Quản lý văn bản và giao nhiệm vụ",
+      en: "Document and task management",
+    },
     images: [
       "/projects/etask-tong-quan.png",
       "/projects/etask-dang-nhap.png",
@@ -10,8 +14,8 @@ export const projects = [
       "/projects/etask-uy-quyen.png",
     ],
     summary: {
-      vi: "Hệ thống quản lý văn bản đến và giao nhiệm vụ cho cơ quan nhà nước. Văn bản được vào sổ, trình lãnh đạo, chuyển xuống đơn vị rồi thành nhiệm vụ có hạn xử lý.",
-      en: "Incoming document management and task assignment for public agencies. Documents are registered, submitted to managers, routed to departments, and turned into tasks with deadlines.",
+      vi: "Văn thư vào sổ văn bản đến và trình lãnh đạo. Lãnh đạo giao việc cho từng đơn vị, đặt hạn xử lý và theo dõi tiến độ trên một bảng tổng hợp.",
+      en: "Registry staff log incoming documents and send them for review. Managers assign work to departments, set deadlines and track progress on a shared dashboard.",
     },
     features: {
       vi: [
@@ -35,6 +39,10 @@ export const projects = [
   },
   {
     id: "agm",
+    headline: {
+      vi: "Quản lý và vận hành gara ô tô",
+      en: "Automotive workshop operations",
+    },
     name: {
       vi: "AGM · Quản lý và vận hành garage ô tô",
       en: "AGM · Automotive garage operations",
@@ -47,8 +55,8 @@ export const projects = [
       "/projects/agm-doi-ngu.jpg",
     ],
     summary: {
-      vi: "Hệ thống quản lý garage ô tô gồm trang web cho nhân viên, trang web và ứng dụng di động cho khách hàng: từ đặt lịch, tiếp nhận xe, sửa chữa, xuất phụ tùng đến thanh toán.",
-      en: "Car garage management with a staff web app plus a customer website and mobile app: from booking, vehicle intake, and repairs to parts and payment.",
+      vi: "Khách đặt lịch trên web hoặc điện thoại. Tại gara, nhân viên tiếp nhận xe, lập báo giá, phân công kỹ thuật viên và ghi nhận phụ tùng đã dùng trước khi thanh toán.",
+      en: "Customers book online or on mobile. The workshop team checks in each car, prepares an estimate, assigns a technician and records parts used before billing.",
     },
     features: {
       vi: [

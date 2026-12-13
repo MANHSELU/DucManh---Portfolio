@@ -3,11 +3,13 @@ import { copy } from "../data/i18n.js";
 import { profile } from "../data/profile.js";
 import { useProgress } from "../hooks/useProgress.js";
 import { useLanguageStore } from "../store/useLanguageStore.js";
-import ScanFigure from "../scene/ScanFigure.jsx";
+import { lazy, Suspense } from "react";
+import SceneBoundary from "../scene/SceneBoundary.jsx";
 import styles from "./AboutScan.module.css";
 
 const SCAN_DURATION = 4200;
 const TYPE_SPAN = 0.18;
+const ScanFigure = lazy(() => import("../scene/ScanFigure.jsx"));
 
 export default function AboutScan() {
   const progress = useProgress(SCAN_DURATION);
@@ -32,7 +34,7 @@ export default function AboutScan() {
           <i />
         </div>
         <div className={styles.figure} aria-hidden="true">
-          <ScanFigure progress={progress} />
+          <SceneBoundary><Suspense fallback={null}><ScanFigure progress={progress} /></Suspense></SceneBoundary>
         </div>
         <div className={styles.counter}>{String(Math.round(progress * 100)).padStart(3, "0")}</div>
         {cards.map((card) => {

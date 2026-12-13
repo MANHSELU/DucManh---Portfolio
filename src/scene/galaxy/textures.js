@@ -35,7 +35,7 @@ export function bandTexture(key, base, accent) {
   };
   for (let y = 0; y < 128; y += 4 + Math.floor(random() * 6)) {
     g.globalAlpha = 0.12 + random() * 0.35;
-    g.fillStyle = random() > 0.7 ? accent : "#05100f";
+    g.fillStyle = random() > 0.7 ? accent : "#0b0b0c";
     g.fillRect(0, y, 256, 2 + Math.floor(random() * 5));
   }
   g.globalAlpha = 1;

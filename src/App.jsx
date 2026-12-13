@@ -1,35 +1,37 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import Intro from "./components/Intro.jsx";
 import Nav from "./components/Nav.jsx";
-import { isSection } from "./data/sections.js";
+import Portfolio from "./components/Portfolio.jsx";
 import { copy } from "./data/i18n.js";
-import PanelHost from "./panels/PanelHost.jsx";
-import Experience from "./scene/Experience.jsx";
 import { useRoomStore } from "./store/useRoomStore.js";
 import { useLanguageStore } from "./store/useLanguageStore.js";
+import SceneBoundary from "./scene/SceneBoundary.jsx";
 import styles from "./App.module.css";
 
+const Experience = lazy(() => import("./scene/Experience.jsx"));
+const PanelHost = lazy(() => import("./panels/PanelHost.jsx"));
+
 export default function App() {
-  const focus = useRoomStore((state) => state.focus);
+  const { focus, panel, exploring, setExploring } = useRoomStore();
   const language = useLanguageStore((state) => state.language);
 
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (isSection(id)) useRoomStore.getState().open(id);
+    // Section URLs are native anchors. Only the optional 3D view uses sheets.
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant" });
   }, []);
 
   useEffect(() => {
+    if (!exploring) return;
     const onKey = (event) => {
-      if (event.key === "Escape") useRoomStore.getState().close();
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const room = useRoomStore.getState();
+      if (room.focus) room.close();
+      else room.setExploring(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
-    const { pathname, search } = window.location;
-    window.history.replaceState(null, "", focus ? `#${focus}` : `${pathname}${search}`);
-  }, [focus]);
+  }, [exploring]);
 
   useEffect(() => {
     const text = copy[language];
@@ -42,12 +44,23 @@ export default function App() {
 
   return (
     <>
-      <div className={styles.room}>
-        <Experience />
-      </div>
       <Nav />
-      <Intro />
-      <PanelHost />
+      <main id="top" inert={exploring ? "" : undefined}>
+        <Intro />
+        <Portfolio />
+      </main>
+      {exploring && (
+        <div className={styles.room} data-scene="">
+          <SceneBoundary onUnavailable={() => setExploring(false)}>
+            <Suspense fallback={null}><Experience /></Suspense>
+          </SceneBoundary>
+          {!focus && <div className={styles.sceneFooter}>
+            <button onClick={() => setExploring(false)}>← {language === "vi" ? "Quay lại" : "Back"}</button>
+            <span>{copy[language].heroHint}</span>
+          </div>}
+        </div>
+      )}
+      {panel && <Suspense fallback={null}><PanelHost /></Suspense>}
     </>
   );
 }

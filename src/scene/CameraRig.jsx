@@ -4,7 +4,7 @@ import { Vector3 } from "three";
 import { useRoomStore } from "../store/useRoomStore.js";
 import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { bodies } from "./galaxy/bodies.js";
-import { FOCUS_FOV, overviewView, PLANETS, STAR_ID, STAR_VIEW } from "./layout.js";
+import { FOCUS_FOV, overviewView, PLANETS } from "./layout.js";
 
 const FOLLOW = 0.05;
 const INTRO_FOLLOW = 0.02;
@@ -27,11 +27,7 @@ export default function CameraRig() {
     const { focus, panel, arrived } = useRoomStore.getState();
     let baseFov;
 
-    if (focus === STAR_ID) {
-      goalPosition.fromArray(STAR_VIEW.position);
-      goalTarget.fromArray(STAR_VIEW.target);
-      baseFov = FOCUS_FOV;
-    } else if (focus && bodies[focus]) {
+    if (focus && bodies[focus]) {
       const { radius } = PLANETS[focus];
       bodies[focus].getWorldPosition(scratch.body);
       scratch.outward.set(scratch.body.x, 0, scratch.body.z).normalize();

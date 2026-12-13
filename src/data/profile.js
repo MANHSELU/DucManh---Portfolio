@@ -22,5 +22,7 @@ export const profile = {
   email: "ducmanh.it.work@gmail.com",
   github: "https://github.com/MANHSELU",
   facebook: "https://www.facebook.com/ucmanh.385561",
+  linkedin: "", // dán link LinkedIn vào đây, để trống thì nút sẽ ẩn
+  cv: "", // ví dụ "/cv/phan-duc-manh.pdf" (đặt file trong public/cv/), để trống thì nút sẽ ẩn
   photo: "/photos/chan-dung.jpg",
 };

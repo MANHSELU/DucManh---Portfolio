@@ -2,9 +2,12 @@ import CopyButton from "../components/CopyButton.jsx";
 import Sheet from "../components/Sheet.jsx";
 import { copy } from "../data/i18n.js";
 import { profile } from "../data/profile.js";
-import ContactScene from "../scene/ContactScene.jsx";
+import { lazy, Suspense } from "react";
+import SceneBoundary from "../scene/SceneBoundary.jsx";
 import { useLanguageStore } from "../store/useLanguageStore.js";
 import styles from "./ContactPanel.module.css";
+
+const ContactScene = lazy(() => import("../scene/ContactScene.jsx"));
 
 export default function ContactPanel() {
   const language = useLanguageStore((state) => state.language);
@@ -39,15 +42,29 @@ export default function ContactPanel() {
               GitHub
               <span aria-hidden="true">↗</span>
             </a>
+            {profile.linkedin && (
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <span aria-hidden="true">in</span>
+                LinkedIn
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
             <a href={profile.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <span aria-hidden="true">f</span>
               Facebook
               <span aria-hidden="true">↗</span>
             </a>
+            {profile.cv && (
+              <a href={profile.cv} download aria-label={text.downloadCv}>
+                <span aria-hidden="true">CV</span>
+                {text.downloadCv}
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
           </div>
         </div>
         <div className={styles.scene}>
-          <ContactScene />
+          <SceneBoundary><Suspense fallback={null}><ContactScene /></Suspense></SceneBoundary>
           <span className={`${styles.bubble} mono`}>{text.waitingForMail}</span>
         </div>
       </div>

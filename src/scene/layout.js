@@ -1,43 +1,30 @@
-export const STAR_ID = "gioi-thieu";
+import { projects } from "../data/projects.js";
+
 export const STAR_RADIUS = 0.85;
 
+const SLOTS = 5;
 const ORBIT_SPEED = 0.07;
 const ORBIT_START = 0.6;
+// Projects take these slots first, so they sit apart and close to the camera.
+const ORDER = [1, 3, 0, 4, 2];
+const ORBITS = [2.8, 3.9, 5.0, 6.2, 7.4];
 
-export const PLANETS = {
-  "quy-trinh": {
-    kind: "moons",
-    radius: 0.42,
-    orbit: 3.0,
-    speed: ORBIT_SPEED,
-    angle: ORBIT_START,
-    color: "#123c37",
-  },
-  "du-an": {
-    kind: "rings",
-    radius: 0.6,
-    orbit: 7.4,
-    speed: ORBIT_SPEED,
-    angle: ORBIT_START + Math.PI / 2,
-    color: "#0f4a43",
-  },
-  "ky-nang": {
-    kind: "grid",
-    radius: 0.5,
-    orbit: 6.0,
-    speed: ORBIT_SPEED,
-    angle: ORBIT_START + Math.PI,
-    color: "#0b2d2a",
-  },
-  "lien-he": {
-    kind: "signal",
-    radius: 0.45,
-    orbit: 4.5,
-    speed: ORBIT_SPEED,
-    angle: ORBIT_START + (3 * Math.PI) / 2,
-    color: "#14403b",
-  },
-};
+// A new entry in data/projects.js fills the next empty planet.
+export const PLANETS = Object.fromEntries(
+  Array.from({ length: Math.max(SLOTS, projects.length) }, (_, i) => {
+    const project = projects[i];
+    const slot = i < SLOTS ? ORDER[i] : i;
+    return [project?.id ?? "trong-" + (i + 1), {
+      project: project ?? null,
+      kind: project ? (i % 2 ? "moons" : "rings") : "grid",
+      radius: project ? 0.6 : 0.36,
+      orbit: ORBITS[slot] ?? 7.4 + (slot - 4) * 1.2,
+      speed: ORBIT_SPEED,
+      angle: ORBIT_START + (slot * 2 * Math.PI) / SLOTS,
+      color: project ? "#8b8f94" : "#2c2e31",
+    }];
+  }),
+);
 
 export const SYSTEM_TILT = 0.1;
 
@@ -49,8 +36,7 @@ export function overviewView(aspect) {
       fov: Math.min(60, 34 / aspect),
     };
   }
-  return { position: [2, 9, 16], target: [-3.2, -0.6, 0], fov: 34 };
+  return { position: [2, 9, 16], target: [0, -0.6, 0], fov: 34 };
 }
 
 export const FOCUS_FOV = 34;
-export const STAR_VIEW = { position: [0, 0.5, 3.6], target: [0, 0, 0] };

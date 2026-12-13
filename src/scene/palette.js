@@ -1,5 +1,5 @@
 export const COLORS = {
-  teal: "#2fd8c8",
+  teal: "#dfe1e2",
   body: "#111818",
   dark: "#0a0e0e",
   screen: "#0d3b37",

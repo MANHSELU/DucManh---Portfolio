@@ -1,7 +1,29 @@
 .room {
   position: fixed;
+  z-index: 10;
   inset: 0;
-  background:
-    radial-gradient(70% 60% at 62% 55%, rgba(47, 216, 200, 0.12), transparent 70%),
-    linear-gradient(180deg, #0d1415, #070a0a);
+  background: var(--bg);
+}
+
+.sceneFooter {
+  position: absolute;
+  inset: auto var(--gutter) max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid var(--rule);
+  color: var(--silver);
+  padding-top: 14px;
+  font: .75rem/1.5 var(--f-mono);
+  pointer-events: none;
+}
+
+.sceneFooter button {
+  border: 0;
+  padding: 10px 0;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  pointer-events: auto;
 }

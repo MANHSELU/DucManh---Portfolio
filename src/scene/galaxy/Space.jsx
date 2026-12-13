@@ -8,9 +8,9 @@ import { glowTexture } from "./textures.js";
 
 const NEBULAE = [
   { position: [-22, 5, -28], scale: 44, color: COLORS.teal, opacity: 0.16 },
-  { position: [24, -7, -34], scale: 52, color: "#0c4a63", opacity: 0.22 },
-  { position: [2, 14, -46], scale: 60, color: "#0e6b62", opacity: 0.12 },
-  { position: [-8, -12, -30], scale: 36, color: "#09383f", opacity: 0.18 },
+  { position: [24, -7, -34], scale: 52, color: "#5b5f66", opacity: 0.22 },
+  { position: [2, 14, -46], scale: 60, color: "#70747a", opacity: 0.12 },
+  { position: [-8, -12, -30], scale: 36, color: "#3a3d41", opacity: 0.18 },
 ];
 const DUST_COUNT = 1400;
 
@@ -62,7 +62,7 @@ export default function Space() {
       <points ref={disc} geometry={dust}>
         <pointsMaterial
           size={0.05}
-          color="#a8fff4"
+          color="#ffffff"
           transparent
           opacity={0.55}
           sizeAttenuation

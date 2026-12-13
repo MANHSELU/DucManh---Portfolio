@@ -1,49 +1,28 @@
 .label {
-  position: relative;
-  transform: translate(10px, -100%);
   display: grid;
   gap: 2px;
-  padding: 8px 12px;
-  border: 1px solid var(--teal);
-  background: rgba(7, 9, 10, 0.9);
-  font-family: var(--f-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.05em;
+  transform: translate(-50%, -100%);
+  padding: 7px 16px;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: #0e0f10e6;
+  color: var(--paper);
+  text-align: center;
   white-space: nowrap;
-  animation: appear 0.2s ease-out both;
+  cursor: pointer;
 }
-
-.label::before {
-  content: "";
-  position: absolute;
-  left: -10px;
-  bottom: -1px;
-  width: 10px;
-  height: 1px;
-  background: var(--teal);
+.label:hover, .label[data-lit] { background: var(--paper); color: var(--ink); }
+.name { font: 700 19px/1.1 var(--f-film); letter-spacing: .04em; text-transform: uppercase; }
+.action { font: 10px var(--f-mono); opacity: .65; }
+.empty {
+  padding: 4px 12px;
+  border-style: dashed;
+  border-color: #ffffff40;
+  color: #8d9094;
+  font: 10px var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  cursor: default;
+  pointer-events: none;
 }
-
-.name {
-  color: var(--fg);
-}
-
-.action {
-  color: var(--teal);
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translate(4px, -90%);
-  }
-  to {
-    opacity: 1;
-    transform: translate(10px, -100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .label {
-    animation: none;
-  }
-}
+.empty:hover { background: #0e0f10e6; color: #8d9094; }
