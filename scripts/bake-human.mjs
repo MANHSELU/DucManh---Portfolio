@@ -7,7 +7,7 @@ import { readGlbMesh } from "./glb.mjs";
 import { MODEL_HEIGHT, normalizePositions, paintCharacter } from "./paint-character.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE = resolve(root, "public/models/chibi-businessman/white_mesh.glb");
+const SOURCE = resolve(root, "assets-src/models/chibi-businessman/white_mesh.glb");
 const OUTPUT = resolve(root, "public/models/human/human.bin");
 
 const mesh = readGlbMesh(SOURCE);

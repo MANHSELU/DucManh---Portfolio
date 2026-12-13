@@ -3,7 +3,6 @@ import { Canvas } from "@react-three/fiber";
 import { useRoomStore } from "../store/useRoomStore.js";
 import CameraRig from "./CameraRig.jsx";
 import Lights from "./Lights.jsx";
-import Atmosphere from "./Atmosphere.jsx";
 import { PLANETS } from "./layout.js";
 import Orbits from "./galaxy/Orbits.jsx";
 import Planet from "./galaxy/Planet.jsx";
@@ -13,6 +12,7 @@ import Star from "./galaxy/Star.jsx";
 export default function Experience() {
   const hovered = useRoomStore((state) => state.hovered);
   const focus = useRoomStore((state) => state.focus);
+  const panel = useRoomStore((state) => state.panel);
 
   useEffect(() => {
     document.body.style.cursor = hovered && !focus ? "pointer" : "";
@@ -23,8 +23,9 @@ export default function Experience() {
 
   return (
     <Canvas
-      shadows
-      dpr={[1, 2]}
+      dpr={[1, 1.25]}
+      // Nothing behind an open project needs redrawing.
+      frameloop={panel ? "never" : "always"}
       camera={{ fov: 34, near: 0.1, far: 120, position: [2, 9, 16] }}
       onPointerMissed={() => useRoomStore.getState().setHovered(null)}
     >
@@ -39,7 +40,6 @@ export default function Experience() {
         ))}
       </Suspense>
       <CameraRig />
-      <Atmosphere />
     </Canvas>
   );
 }

@@ -94,7 +94,7 @@ export default function Planet({ id }) {
       <group ref={body}>
         <Body id={project ? id : null}>
           <mesh ref={sphere} castShadow receiveShadow>
-            <sphereGeometry args={[radius, 48, 32]} />
+            <sphereGeometry args={[radius, 32, 20]} />
             <meshStandardMaterial map={surface} roughness={0.75} metalness={0.1} emissive={color} emissiveIntensity={0.18}
               transparent={!project} opacity={project ? 1 : 0.45} />
           </mesh>

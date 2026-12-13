@@ -20,7 +20,7 @@
   margin-inline: calc(-1 * var(--edge));
   overflow: hidden;
   border-bottom: 1px solid var(--rule);
-  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  position: relative;
 }
 .row { display: flex; border-top: 1px solid var(--rule); }
 .row ul {
@@ -33,6 +33,7 @@
   margin: 0;
   padding: clamp(18px, 1.9vw, 36px) 0;
   animation: slide 80s linear infinite;
+  will-change: transform;
 }
 .row li {
   display: flex;
@@ -48,14 +49,15 @@
 .row svg { width: .78em; height: .78em; color: #7d8288; transition: color .2s; }
 .row li:hover { color: var(--paper); }
 .row li:hover svg { color: var(--brand); }
-.bands[data-paused] ul { animation-play-state: paused; }
+.bands[data-paused] ul, .bands[data-off] ul { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-100%); } }
 @media (hover: hover) {
   .row:hover ul { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .bands { margin-inline: 0; }
+  .bands::before, .bands::after { display: none; }
   .heading button[type="button"], .row ul[aria-hidden] { display: none; }
-  .bands { mask-image: none; margin-inline: 0; }
   .row ul {
     animation: none;
     width: 100%;
@@ -68,3 +70,7 @@
     .row li { width: 48%; }
   }
 }
+/* Edge fade painted on top, instead of masking the moving row. */
+.bands::before, .bands::after { content: ""; position: absolute; z-index: 1; inset-block: 1px; width: 7%; pointer-events: none; }
+.bands::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+.bands::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }

@@ -7,11 +7,11 @@ export const projects = [
       en: "Document and task management",
     },
     images: [
-      "/projects/etask-tong-quan.png",
-      "/projects/etask-dang-nhap.png",
-      "/projects/etask-van-ban.png",
-      "/projects/etask-nhiem-vu.png",
-      "/projects/etask-uy-quyen.png",
+      "/projects/etask-tong-quan.webp",
+      "/projects/etask-dang-nhap.webp",
+      "/projects/etask-van-ban.webp",
+      "/projects/etask-nhiem-vu.webp",
+      "/projects/etask-uy-quyen.webp",
     ],
     summary: {
       vi: "Văn thư vào sổ văn bản đến và trình lãnh đạo. Lãnh đạo giao việc cho từng đơn vị, đặt hạn xử lý và theo dõi tiến độ trên một bảng tổng hợp.",
@@ -48,11 +48,11 @@ export const projects = [
       en: "AGM · Automotive garage operations",
     },
     images: [
-      "/projects/agm-trang-chu.jpg",
-      "/projects/agm-dang-nhap.jpg",
-      "/projects/agm-dich-vu.jpg",
-      "/projects/agm-quy-trinh.jpg",
-      "/projects/agm-doi-ngu.jpg",
+      "/projects/agm-trang-chu.webp",
+      "/projects/agm-dang-nhap.webp",
+      "/projects/agm-dich-vu.webp",
+      "/projects/agm-quy-trinh.webp",
+      "/projects/agm-doi-ngu.webp",
     ],
     summary: {
       vi: "Khách đặt lịch trên web hoặc điện thoại. Tại gara, nhân viên tiếp nhận xe, lập báo giá, phân công kỹ thuật viên và ghi nhận phụ tùng đã dùng trước khi thanh toán.",

@@ -98,7 +98,7 @@
   transform: translate(-50%, -50%);
   mask-image: radial-gradient(ellipse 54% 51% at center, black 65%, transparent);
 }
-.gallery { position: relative; display: block; width: 100%; perspective: 1400px; }
+.gallery { will-change: transform; position: relative; display: block; width: 100%; perspective: 1400px; }
 .deck { display: block; position: relative; width: 100%; aspect-ratio: 1.6; transform-style: preserve-3d; }
 .deck img {
   position: absolute;
@@ -131,7 +131,7 @@
   border: 1px solid var(--rule);
   background: #19191b;
 }
-.dialog::backdrop { background: #000c; backdrop-filter: blur(7px); }
+.dialog::backdrop { background: #000e; }
 .detail { padding: 0 clamp(16px, 3vw, 48px) clamp(20px, 3vw, 48px); }
 .dialogHeader {
   background: #19191b;
@@ -344,7 +344,6 @@
     gap: 0;
     margin: -4svh calc(-1 * var(--edge));
     padding: 4svh var(--edge);
-    mask-image: linear-gradient(transparent, black 4svh, black calc(100% - 4svh), transparent);
   }
   .halo { opacity: calc((1 - var(--fade)) * (1 - .9 * var(--lift))); }
   .cases article {

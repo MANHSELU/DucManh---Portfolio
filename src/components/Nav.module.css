@@ -12,8 +12,7 @@
   color: var(--paper);
   border: 1px solid #ffffff21;
   border-radius: 999px;
-  background: #141517c7;
-  backdrop-filter: blur(18px);
+  background: #141517f2;
   box-shadow: 0 12px 34px #0007, inset 0 1px 0 #ffffff12;
 }
 .nav::after {

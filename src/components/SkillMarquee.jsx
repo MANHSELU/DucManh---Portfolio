@@ -5,6 +5,7 @@ import {
   SiNodedotjs, SiPostgresql, SiPostman, SiReact, SiSequelize, SiSpringboot,
 } from "react-icons/si";
 import { skillGroups } from "../data/skills.js";
+import { usePauseOffscreen } from "../hooks/usePauseOffscreen.js";
 import s from "./SkillMarquee.module.css";
 
 const marks = {
@@ -44,6 +45,7 @@ function LogoRow({ items }) {
 
 export default function SkillMarquee({ language }) {
   const [paused, setPaused] = useState(false);
+  const bands = usePauseOffscreen();
   const vi = language === "vi";
   const pauseLabel = vi ? "Tạm dừng" : "Pause";
   const resumeLabel = vi ? "Tiếp tục" : "Resume";
@@ -57,7 +59,7 @@ export default function SkillMarquee({ language }) {
         </svg>
       </button>
     </div>
-    <div className={s.bands} data-paused={paused || undefined}>
+    <div ref={bands} className={s.bands} data-paused={paused || undefined}>
       <LogoRow items={items}/>
     </div>
   </>;

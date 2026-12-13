@@ -20,15 +20,6 @@
   height: var(--screen);
   overflow: clip;
 }
-.pin::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: url(/grain.svg);
-  opacity: .045;
-  pointer-events: none;
-}
 .intro, .base {
   position: absolute;
   z-index: 2;
@@ -132,8 +123,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center 75%;
-  mix-blend-mode: multiply;
-  filter: grayscale(1) brightness(1.9);
 }
 .closeup img { transform: scale(1.8); transform-origin: 30% 25%; }
 
@@ -155,16 +144,14 @@
   opacity: var(--enter);
   transform: translateZ(calc(-5svh * var(--split)));
 }
-.subject img, .secondary img {
+.subject img:not([src$=".svg"]), .secondary img:not([src$=".svg"]) {
   position: absolute;
   left: 50%;
   bottom: 0;
   width: 36.6%;
   transform: translateX(-50%);
-  filter: grayscale(1) brightness(1.85) contrast(.98);
-  mix-blend-mode: multiply;
 }
-.secondary img { width: 39.8%; }
+.secondary img:not([src$=".svg"]) { width: 39.8%; }
 @media (prefers-reduced-motion: no-preference) {
   .base a:last-child svg { animation: down 1.8s ease-in-out infinite alternate; }
   .intro > * { animation: arrive .85s var(--ease-out) backwards; }

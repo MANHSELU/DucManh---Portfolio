@@ -5,6 +5,7 @@ import Portfolio from "./components/Portfolio.jsx";
 import { copy } from "./data/i18n.js";
 import { useRoomStore } from "./store/useRoomStore.js";
 import { useLanguageStore } from "./store/useLanguageStore.js";
+import { useScrollLock } from "./hooks/useScrollLock.js";
 import SceneBoundary from "./scene/SceneBoundary.jsx";
 import styles from "./App.module.css";
 
@@ -14,6 +15,7 @@ const PanelHost = lazy(() => import("./panels/PanelHost.jsx"));
 export default function App() {
   const { focus, panel, exploring, setExploring } = useRoomStore();
   const language = useLanguageStore((state) => state.language);
+  useScrollLock(exploring);
 
   useEffect(() => {
     // Section URLs are native anchors. Only the optional 3D view uses sheets.

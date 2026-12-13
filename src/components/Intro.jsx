@@ -4,15 +4,15 @@ import { useLanguageStore } from "../store/useLanguageStore.js";
 import { range, smooth, useScrollStage } from "../hooks/useScrollStage.js";
 import Icon from "./Icon.jsx";
 import s from "./Intro.module.css";
-import Orbit, { followPointer } from "./Orbit.jsx";
+import Orbit from "./Orbit.jsx";
 
-const profilePortrait = "/photos/portrait-profile.png";
+const profilePortrait = "/photos/portrait-profile-cut.webp";
 
 function Portrait({ secondary = false }) {
   return <div className={secondary ? s.secondary : s.subject}>
     <Orbit>
       {secondary ? <img src={profilePortrait} alt=""/> :
-        <img src="/photos/portrait-main.png" alt="" fetchPriority="high"/>}
+        <img src="/photos/portrait-main-cut.webp" alt="" fetchPriority="high"/>}
     </Orbit>
   </div>;
 }
@@ -35,7 +35,7 @@ export default function Intro() {
 
   return (
     <div ref={stage.ref} className={s.sequence}>
-      <div className={s.pin} onPointerMove={followPointer} onPointerLeave={followPointer}>
+      <div className={s.pin}>
         <section className={s.cover} aria-label={profile.name} inert={stage.pinned && stage.index === 1 ? "" : undefined}>
           <div className={s.intro}>
             <div className={s.location}><i />{localized(profile.location, language)}</div>

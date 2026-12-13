@@ -3,6 +3,7 @@ import { sections } from "../data/sections.js";
 import { copy, localized } from "../data/i18n.js";
 import { useLanguageStore } from "../store/useLanguageStore.js";
 import { useRoomStore } from "../store/useRoomStore.js";
+import { useScrollLock } from "../hooks/useScrollLock.js";
 import Icon from "./Icon.jsx";
 import styles from "./Nav.module.css";
 
@@ -13,6 +14,7 @@ export default function Nav() {
   const [active, setActive] = useState("");
   const toggle = useRef(null);
   const text = copy[language];
+  useScrollLock(menu);
 
   useEffect(() => {
     const header = toggle.current.closest("header");
@@ -20,8 +22,8 @@ export default function Nav() {
     function track() {
       const current = targets.filter(el => el.getBoundingClientRect().top < innerHeight * .38);
       const distance = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      header.style.setProperty("--read", Math.min(100, (100 * scrollY) / distance) + "%");
       const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+      header.style.setProperty("--read", Math.min(100, (100 * scrollY) / distance) + "%");
       setActive(atEnd ? "lien-he" : current.at(-1)?.id || "");
     }
     track();

@@ -93,7 +93,7 @@ Chữ có gạch chân nét đứt trên trang là chỗ chưa có thông tin th
 
 ## Model nhân vật 3D
 
-Nhân vật làm từ `public/models/chibi-businessman/white_mesh.glb`, một model trắng không có màu. Màu lấy từ ảnh mẫu `scripts/reference/character.png` (cùng dáng đứng với model):
+Nhân vật làm từ `assets-src/models/chibi-businessman/white_mesh.glb`, một model trắng không có màu. Màu lấy từ ảnh mẫu `scripts/reference/character.png` (cùng dáng đứng với model):
 
 - Mặt trước: ảnh mẫu được chiếu thẳng lên model, giữ nguyên mắt, kính, áo, quần, giày.
 - Hai bên và sau lưng: lấy màu gần nhất trong ảnh, sau gáy tô màu tóc, sau lưng dưới vạt áo tô màu quần.

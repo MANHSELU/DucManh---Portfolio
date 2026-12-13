@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { copy, localized } from "../data/i18n.js";
+import { useScrollLock } from "../hooks/useScrollLock.js";
 import Icon from "./Icon.jsx";
 import s from "./Portfolio.module.css";
 
 export default function ProjectDetails({ project, close, language }) {
   const dialog = useRef(null);
   const [image, setImage] = useState(0);
+  useScrollLock(true);
   const t = copy[language];
   const name = localized(project.name, language);
   const step = delta => setImage(i => (i + delta + project.images.length) % project.images.length);

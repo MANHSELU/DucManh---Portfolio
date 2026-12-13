@@ -3,27 +3,15 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 34% 56% at 49% 51%, #f4f6f8 4%, #a6aaae 28%, #53575a 51%, #242629 68%, transparent 98%);
-  transform: translate(calc(var(--x,0) * 6%),calc(var(--y,0) * 7%));
-  transition: transform .65s ease-out;
 }
 .orbits, .arc {
   position: absolute;
   left: 50%;
   top: var(--orbit-top,50%);
   width: var(--orbit-width,100%);
-  overflow: visible;
-  transform: translate(calc(-50% + var(--x,0) * 4%),calc(-50% + var(--y,0) * 4%)) rotate(calc(5deg * var(--x,0) - 45deg * var(--orbit-exit,0)));
-  transition: transform .45s ease-out;
+  max-width: none;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(calc(-45deg * var(--orbit-exit,0)));
   opacity: calc(1 - var(--orbit-exit,0));
 }
 .orbits { mask-image: var(--orbit-mask, none); }
-.dial { transform-origin: 0 0; }
-.spark { stroke-dashoffset: -23; filter: drop-shadow(0 0 4px white); }
-@media (prefers-reduced-motion: no-preference) {
-  .dial { animation: revolve 70s linear infinite; }
-  .trail { animation: sweep 12s linear infinite; }
-  .spark { animation: glide 7s linear infinite; }
-}
-@keyframes revolve { to { transform: rotate(360deg); } }
-@keyframes sweep { to { stroke-dashoffset: -100; } }
-@keyframes glide { to { stroke-dashoffset: -133.28; } }

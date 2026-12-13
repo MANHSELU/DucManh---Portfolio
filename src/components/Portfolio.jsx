@@ -6,7 +6,7 @@ import { profile } from "../data/profile.js";
 import { projects } from "../data/projects.js";
 import SkillMarquee from "./SkillMarquee.jsx";
 import { processSteps } from "../data/process.js";
-import Orbit, { followPointer } from "./Orbit.jsx";
+import Orbit from "./Orbit.jsx";
 import Icon from "./Icon.jsx";
 import CopyButton from "./CopyButton.jsx";
 import s from "./Portfolio.module.css";
@@ -22,9 +22,10 @@ function drawWork(el, progress) {
   const count = projects.length;
   let change = 0;
   for (let i = 0; i < count; i++) change += smooth(range((progress - i / count) * count, .2, .8));
-  el.style.setProperty("--change", change);
-  el.style.setProperty("--lift", Math.sin((change % 1) * Math.PI));
-  el.style.setProperty("--distance", progress);
+  const cases = el.querySelector("[data-cases]");
+  cases.style.setProperty("--change", change.toFixed(3));
+  cases.style.setProperty("--lift", Math.sin((change % 1) * Math.PI).toFixed(3));
+  el.querySelector("[data-track]").style.setProperty("--distance", progress.toFixed(3));
   return Math.round(change);
 }
 
@@ -34,7 +35,7 @@ function Work({ language, open }) {
   const setExploring = useRoomStore(state => state.setExploring);
 
   return <section id="du-an" ref={stage.ref} className={s.work}>
-    <div className={s.pin} onPointerMove={followPointer} onPointerLeave={followPointer}>
+    <div className={s.pin}>
       <div className={s.bar}>
         <h2 className="chapter">02 <span/>{vi ? "Dự án chọn lọc" : "Selected work"}</h2>
         {stage.pinned && <div className={s.tabs}>
@@ -44,7 +45,7 @@ function Work({ language, open }) {
             </button>)}
         </div>}
       </div>
-      <div className={s.cases}>
+      <div className={s.cases} data-cases="">
         {projects.map((project, i) => {
           const name = localized(project.name,language).split(" · ")[0];
           return <article key={project.id} style={{ "--i": i }} inert={stage.pinned && stage.index !== i ? "" : undefined}>
@@ -64,7 +65,7 @@ function Work({ language, open }) {
               <button type="button" className={s.gallery} onClick={() => open(project)} aria-haspopup="dialog"
                 aria-label={copy[language].screenshotAlt(name, 1)}>
                 <span className={s.deck}>
-                  {[4, 2, 0].map(n => <img key={n} loading="lazy" src={project.images[n]} alt=""/>)}
+                  {[4, 2, 0].map(n => <img key={n} loading="lazy" decoding="async" src={project.images[n]} alt=""/>)}
                 </span>
               </button>
             </div>
@@ -74,29 +75,30 @@ function Work({ language, open }) {
           inert={stage.pinned && stage.index !== projects.length ? "" : undefined}>
           <h3>{vi ? "Còn nhiều hơn thế." : "There is more."}</h3>
           <p>{vi ? "Mỗi dự án là một hành tinh." : "Every project is a planet."}</p>
-          <button type="button" onClick={() => setExploring(true)}>
+          <button type="button" onClick={() => setExploring(true)}
+            onPointerEnter={() => import("../scene/Experience.jsx")} onFocus={() => import("../scene/Experience.jsx")}>
             <Icon name="cube"/>{vi ? "Xem tất cả dự án" : "See all projects"}<Icon name="external" size={18}/>
           </button>
         </article>
       </div>
-      <div className={s.track} aria-hidden="true">01<i/>0{projects.length + 1}</div>
+      <div className={s.track} data-track="" aria-hidden="true">01<i/>0{projects.length + 1}</div>
     </div>
   </section>;
 }
 
 function drawProcess(el, progress) {
   const step = progress * processSteps.length;
-  el.style.setProperty("--process-progress", progress);
+  el.querySelector("[data-counter]")?.style.setProperty("--process-progress", progress.toFixed(3));
   return Math.min(Math.floor(step), processSteps.length - 1);
 }
 
 function Process({ language }) {
   const stage = useScrollStage(drawProcess);
   return <section id="quy-trinh" className={s.process} ref={stage.ref}>
-    <div className={s.pin} onPointerMove={followPointer} onPointerLeave={followPointer}>
+    <div className={s.pin}>
       <div className={s.bar}>
         <h2 className="chapter">03 <span/>{copy[language].process}</h2>
-        {stage.pinned && <span className={s.counter} aria-hidden="true">
+        {stage.pinned && <span className={s.counter} data-counter="" aria-hidden="true">
           0{stage.index + 1} <i/> 0{processSteps.length}
         </span>}
       </div>
@@ -145,7 +147,7 @@ export default function Portfolio() {
       </section>
 
       <footer className={s.contact} id="lien-he">
-        <img loading="lazy" src="/photos/scene-7.jpg" alt=""/>
+        <img loading="lazy" src="/photos/scene-7.webp" alt=""/>
         <Label index="05">{t.contact}</Label>
         <h2>{vi ? "Cùng làm việc nhé." : "Let’s work together."}</h2>
         <div className={s.email}>
