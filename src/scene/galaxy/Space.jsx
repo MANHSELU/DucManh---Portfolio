@@ -12,7 +12,7 @@ const NEBULAE = [
   { position: [2, 14, -46], scale: 60, color: "#70747a", opacity: 0.12 },
   { position: [-8, -12, -30], scale: 36, color: "#3a3d41", opacity: 0.18 },
 ];
-const DUST_COUNT = 600;
+const DUST_COUNT = 1400;
 
 function dustGeometry() {
   let seed = 11;
@@ -45,7 +45,7 @@ export default function Space() {
 
   return (
     <group>
-      <Stars radius={80} depth={50} count={1200} factor={3.4} saturation={0} fade speed={reduced ? 0 : 0.5} />
+      <Stars radius={80} depth={50} count={3000} factor={3.4} saturation={0} fade speed={reduced ? 0 : 0.5} />
       {NEBULAE.map((nebula) => (
         <sprite key={nebula.position.join()} position={nebula.position} scale={[nebula.scale, nebula.scale, 1]}>
           <spriteMaterial

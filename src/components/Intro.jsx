@@ -4,7 +4,7 @@ import { useLanguageStore } from "../store/useLanguageStore.js";
 import { range, smooth, useScrollStage } from "../hooks/useScrollStage.js";
 import Icon from "./Icon.jsx";
 import s from "./Intro.module.css";
-import Orbit from "./Orbit.jsx";
+import Orbit, { followPointer } from "./Orbit.jsx";
 
 const profilePortrait = "/photos/portrait-profile-cut.webp";
 
@@ -35,7 +35,7 @@ export default function Intro() {
 
   return (
     <div ref={stage.ref} className={s.sequence}>
-      <div className={s.pin}>
+      <div className={s.pin} onPointerMove={followPointer} onPointerLeave={followPointer}>
         <section className={s.cover} aria-label={profile.name} inert={stage.pinned && stage.index === 1 ? "" : undefined}>
           <div className={s.intro}>
             <div className={s.location}><i />{localized(profile.location, language)}</div>

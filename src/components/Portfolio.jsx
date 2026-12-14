@@ -6,7 +6,7 @@ import { profile } from "../data/profile.js";
 import { projects } from "../data/projects.js";
 import SkillMarquee from "./SkillMarquee.jsx";
 import { processSteps } from "../data/process.js";
-import Orbit from "./Orbit.jsx";
+import Orbit, { followPointer } from "./Orbit.jsx";
 import Icon from "./Icon.jsx";
 import CopyButton from "./CopyButton.jsx";
 import s from "./Portfolio.module.css";
@@ -35,7 +35,7 @@ function Work({ language, open }) {
   const setExploring = useRoomStore(state => state.setExploring);
 
   return <section id="du-an" ref={stage.ref} className={s.work}>
-    <div className={s.pin}>
+    <div className={s.pin} onPointerMove={followPointer} onPointerLeave={followPointer}>
       <div className={s.bar}>
         <h2 className="chapter">02 <span/>{vi ? "Dự án chọn lọc" : "Selected work"}</h2>
         {stage.pinned && <div className={s.tabs}>
@@ -95,7 +95,7 @@ function drawProcess(el, progress) {
 function Process({ language }) {
   const stage = useScrollStage(drawProcess);
   return <section id="quy-trinh" className={s.process} ref={stage.ref}>
-    <div className={s.pin}>
+    <div className={s.pin} onPointerMove={followPointer} onPointerLeave={followPointer}>
       <div className={s.bar}>
         <h2 className="chapter">03 <span/>{copy[language].process}</h2>
         {stage.pinned && <span className={s.counter} data-counter="" aria-hidden="true">

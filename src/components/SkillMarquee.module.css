@@ -20,7 +20,7 @@
   margin-inline: calc(-1 * var(--edge));
   overflow: hidden;
   border-bottom: 1px solid var(--rule);
-  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
 .row { display: flex; border-top: 1px solid var(--rule); }
 .row ul {
@@ -55,8 +55,7 @@
   .row:hover ul { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bands { margin-inline: 0; }
-  .bands::before, .bands::after { display: none; }
+  .bands { mask-image: none; margin-inline: 0; }
   .heading button[type="button"], .row ul[aria-hidden] { display: none; }
   .row ul {
     animation: none;
@@ -70,7 +69,3 @@
     .row li { width: 48%; }
   }
 }
-/* Edge fade painted on top, instead of masking the moving row. */
-.bands::before, .bands::after { content: ""; position: absolute; z-index: 1; inset-block: 1px; width: 7%; pointer-events: none; }
-.bands::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
-.bands::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }

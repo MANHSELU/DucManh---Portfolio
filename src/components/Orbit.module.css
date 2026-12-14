@@ -3,15 +3,53 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 34% 56% at 49% 51%, #f4f6f8 4%, #a6aaae 28%, #53575a 51%, #242629 68%, transparent 98%);
+  transition: translate .65s ease-out;
 }
 .orbits, .arc {
   position: absolute;
   left: 50%;
   top: var(--orbit-top,50%);
   width: var(--orbit-width,100%);
-  max-width: none;
   aspect-ratio: 1;
   transform: translate(-50%, -50%) rotate(calc(-45deg * var(--orbit-exit,0)));
   opacity: calc(1 - var(--orbit-exit,0));
 }
 .orbits { mask-image: var(--orbit-mask, none); }
+.drift { position: absolute; inset: 0; transition: translate .45s ease-out, rotate .45s ease-out; }
+.drift img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+
+/* The tilted ellipse is a squashed circle, so travelling along it is a plain rotation. */
+.ellipse {
+  position: absolute;
+  inset: 4.25%;
+  transform: rotate(-28deg) scaleY(.377);
+}
+.front { clip-path: inset(50% -10% -10%); }
+.trail, .spark { position: absolute; inset: 0; }
+.trail {
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, transparent 92%, white 0);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 2.6px), black calc(100% - 2.1px));
+}
+.spark { transform: rotate(110deg); }
+.spark b {
+  position: absolute;
+  left: calc(100% - 2.5px);
+  top: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 6px 2px #ffffffb0;
+  transform: rotate(-110deg) scaleY(2.65);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dial { animation: revolve 70s linear infinite; }
+  .trail { animation: revolve 12s linear infinite; }
+  .spark { animation: glide 7s linear infinite; }
+  .spark b { animation: upright 7s linear infinite; }
+}
+@keyframes revolve { to { transform: rotate(360deg); } }
+@keyframes glide { from { transform: rotate(189deg); } to { transform: rotate(-9deg); } }
+@keyframes upright { from { transform: rotate(-189deg) scaleY(2.65); } to { transform: rotate(9deg) scaleY(2.65); } }
+.orbits[data-off] *, .orbits[data-off] ~ .arc * { animation-play-state: paused; }

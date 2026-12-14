@@ -131,7 +131,7 @@
   border: 1px solid var(--rule);
   background: #19191b;
 }
-.dialog::backdrop { background: #000e; }
+.dialog::backdrop { background: #000c; backdrop-filter: blur(7px); }
 .detail { padding: 0 clamp(16px, 3vw, 48px) clamp(20px, 3vw, 48px); }
 .dialogHeader {
   background: #19191b;
@@ -344,6 +344,7 @@
     gap: 0;
     margin: -4svh calc(-1 * var(--edge));
     padding: 4svh var(--edge);
+    mask-image: linear-gradient(transparent, black 4svh, black calc(100% - 4svh), transparent);
   }
   .halo { opacity: calc((1 - var(--fade)) * (1 - .9 * var(--lift))); }
   .cases article {

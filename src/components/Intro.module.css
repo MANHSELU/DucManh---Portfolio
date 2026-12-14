@@ -20,6 +20,16 @@
   height: var(--screen);
   overflow: clip;
 }
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url(/grain.svg);
+  opacity: .045;
+  pointer-events: none;
+  will-change: transform;
+}
 .intro, .base {
   position: absolute;
   z-index: 2;
