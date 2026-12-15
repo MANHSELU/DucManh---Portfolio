@@ -53,7 +53,7 @@ function Work({ language, open }) {
               <h3>{name}</h3>
               <p className={s.headline}>{localized(project.headline, language)}</p>
               <p>{localized(project.summary, language)}</p>
-              <p><strong>{vi ? "Vai trò của mình" : "My role"}</strong> {localized(project.role, language)}</p>
+              <p><strong>{vi ? "Vai trò trong dự án" : "Role in the project"}</strong> {localized(project.role, language)}</p>
               <div className={s.tech}>{project.stack.slice(0, 3).join(" · ")}<span> · {project.stack.slice(3).join(" · ")}</span></div>
               <button className={s.action} aria-label={(vi ? "Xem chi tiết " : "View details for ") + name}
                 onClick={() => open(project)} aria-haspopup="dialog">

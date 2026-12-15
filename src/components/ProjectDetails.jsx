@@ -27,6 +27,12 @@ export default function ProjectDetails({ project, close, language }) {
         <h2>{name}</h2>
         <button type="button" onClick={close} aria-label={t.close}><Icon name="close" /></button>
       </div>
+      <h3 className={s.first}>{t.aboutProject}</h3>
+      <p>{localized(project.purpose, language)}</p>
+      <p>{localized(project.summary, language)}</p>
+      <h3>{t.benefitsTitle}</h3>
+      <ul>{localized(project.benefits, language).map(item => <li key={item}>{item}</li>)}</ul>
+      <h3>{t.gallery}</h3>
       <img className={s.screenshot} src={project.images[image]} alt={t.screenshotAlt(name, image+1)} />
       <div className={s.thumbs}>
         {project.images.map((src, i) => <button key={src} aria-pressed={i === image}
@@ -34,7 +40,6 @@ export default function ProjectDetails({ project, close, language }) {
           <img src={src} alt=""/>
         </button>)}
       </div>
-      <p>{localized(project.summary, language)}</p>
       <h3>{t.role}</h3>
       <p>{localized(project.role, language)}</p>
       <h3>{t.features}</h3>

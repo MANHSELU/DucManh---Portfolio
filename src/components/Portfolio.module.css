@@ -158,6 +158,8 @@
 .thumbs button[aria-pressed=true] { border-color: #e4e5e6; }
 .thumbs img { width: 100%; aspect-ratio: 1.7; display: block; object-fit: cover; }
 .detail h3 { font-weight: 500; margin: 24px 0 6px; }
+.detail p + p { margin-top: 10px; }
+.detail .first { margin-top: 8px; }
 .detail ul, .detail p { margin: 0; max-width: none; }
 .detail ul { padding-left: 1.2em; }
 

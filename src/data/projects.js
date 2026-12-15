@@ -17,6 +17,22 @@ export const projects = [
       vi: "Văn thư vào sổ văn bản đến và trình lãnh đạo. Lãnh đạo giao việc cho từng đơn vị, đặt hạn xử lý và theo dõi tiến độ trên một bảng tổng hợp.",
       en: "Registry staff log incoming documents and send them for review. Managers assign work to departments, set deadlines and track progress on a shared dashboard.",
     },
+    purpose: {
+      vi: "eTask là hệ thống web quản lý văn bản đến và giao nhiệm vụ cho cơ quan hành chính. Mọi bước từ khi văn bản được vào sổ, trình lãnh đạo, giao cho đơn vị xử lý đến khi hoàn thành đều nằm trên một nền tảng.",
+      en: "eTask is a web system for managing incoming documents and assigning tasks in administrative offices. Every step, from registering a document to review, assignment and completion, lives on one platform.",
+    },
+    benefits: {
+      vi: [
+        "Giảm nhập liệu thủ công: văn bản được đọc tự động từ tệp PDF và ảnh chụp.",
+        "Lãnh đạo nắm tiến độ và các việc sắp trễ hạn ngay trên một bảng tổng hợp.",
+        "Việc không bị gián đoạn khi lãnh đạo vắng nhờ ủy quyền và nhắc hạn xử lý.",
+      ],
+      en: [
+        "Less manual entry: documents are read automatically from PDFs and photos.",
+        "Managers see progress and soon-to-be-late work on a single dashboard.",
+        "Work keeps moving when managers are away, thanks to delegation and deadline reminders.",
+      ],
+    },
     features: {
       vi: [
         "Vào sổ văn bản đến, đọc nội dung từ tệp PDF và ảnh chụp.",
@@ -57,6 +73,22 @@ export const projects = [
     summary: {
       vi: "Khách đặt lịch trên web hoặc điện thoại. Tại gara, nhân viên tiếp nhận xe, lập báo giá, phân công kỹ thuật viên và ghi nhận phụ tùng đã dùng trước khi thanh toán.",
       en: "Customers book online or on mobile. The workshop team checks in each car, prepares an estimate, assigns a technician and records parts used before billing.",
+    },
+    purpose: {
+      vi: "AGM là hệ thống web quản lý và vận hành gara ô tô. Hệ thống nối khách hàng, lễ tân, kỹ thuật viên và kho phụ tùng trên cùng một quy trình, từ lúc đặt lịch đến khi thanh toán.",
+      en: "AGM is a web system for running an automotive garage. It connects customers, reception, technicians and the parts warehouse in a single workflow, from booking to billing.",
+    },
+    benefits: {
+      vi: [
+        "Khách đặt lịch và xem dịch vụ trực tuyến, gara đỡ phải xử lý qua điện thoại.",
+        "Mỗi xe có lệnh sửa chữa, báo giá và tiến độ rõ ràng, hạn chế sót việc.",
+        "Kho phụ tùng được theo dõi nhập xuất, kèm gợi ý nhập hàng và thống kê để quản lý quyết định nhanh hơn.",
+      ],
+      en: [
+        "Customers book and browse services online, so the garage handles fewer phone calls.",
+        "Every car has a repair order, estimate and clear progress, so less work slips through.",
+        "Parts stock is tracked with restock suggestions and statistics, helping managers decide faster.",
+      ],
     },
     features: {
       vi: [
